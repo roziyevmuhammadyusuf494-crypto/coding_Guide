@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML</title>
+    <link rel="stylesheet" href="transition.css">
+    <link rel="icon" type="image/x-icon" href="/images/HTML.png">
+    <link rel="stylesheet" href="html.css">
+</head>
+
+<body>
+    <a href="codinglang.html" class="back-btn">← Go back</a>
+
+    <main class="guide-container">
+        <h1>How to create an HTML document</h1>
+        <p>1. Open Visual Studio Code (VS Code) and create a new file with the <code>.html</code> extension.</p>
+        <img src="/images/VS_code.png" alt="HTML Document Example" class="preview-img">
+        <p>2. Write the basic structure of an HTML document, including the <code>&lt;!DOCTYPE html&gt;</code>
+            declaration, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, and <code>&lt;body&gt;</code> tags.</p>
+        <p>3. Save the file and open it in a web browser to see the rendered HTML content.</p>
+        <p><strong>Important:</strong> Always name your main HTML file <code>index.html</code> and open it in a web
+            browser.</p>
+
+        <h2>HTML Document Example</h2>
+        <p>This is a simple example of an HTML document:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;My First HTML Document&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello, World!&lt;/h1&gt;
+    &lt;p&gt;This is my first webpage.&lt;/p&gt;
+    &lt;i&gt;This text is italicized.&lt;/i&gt;
+    &lt;u&gt;This text is underlined.&lt;/u&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <h2>Code Explanation</h2>
+        <ul class="explanation-list">
+            <li><code>&lt;h1&gt;</code> — A heading tag used to define the main heading of a section or page. It is the
+                biggest heading tag (HTML provides <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> for different
+                heading levels).</li>
+            <li><code>&lt;p&gt;</code> — A paragraph tag used to define a block of normal text.</li>
+            <li><code>&lt;i&gt;</code> — An italic tag used to display text in italics.</li>
+            <li><code>&lt;u&gt;</code> — An underline tag used to display text with an underline.</li>
+        </ul>
+
+        <h2>Lists &amp; Links in HTML</h2>
+        <p>Use lists to group items (or build navigation menus) and links to connect pages together:</p>
+        <pre><code>&lt;!-- Unordered List --&gt;
+&lt;ul&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+    &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;
+&lt;!-- Ordered List --&gt;
+&lt;ol&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+    &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- Open in a new browser tab --&gt;
+&lt;a href="https://code.visualstudio.com" target="_blank"&gt;Download VS Code&lt;/a&gt;
+
+&lt;!-- Temporary placeholder link --&gt;
+&lt;a href="#"&gt;Coming Soon&lt;/a&gt;</code></pre>
+
+        <ul class="explanation-list">
+            <li><code>&lt;ul&gt;</code> &amp; <code>&lt;li&gt;</code> — <code>&lt;ul&gt;</code> creates an unordered
+                (bulleted) list container, and each item inside it goes inside an <code>&lt;li&gt;</code> (list item)
+                tag. You can also use <code>&lt;ol&gt;</code> for a numbered list.</li>
+            <li><code>target="_blank"</code> — Added inside an <code>&lt;a&gt;</code> tag so the link opens in a
+                brand-new browser tab instead of replacing your current page (great for external websites).</li>
+            <li><code>href="#"</code> — Used as a temporary placeholder link while you are still building a page. It
+                makes the text act like a clickable link without causing a "File Not Found" error.</li>
+        </ul>
+
+        <p>In the future, you can use <strong>CSS</strong> to style your HTML elements so <code>&lt;h1&gt;</code>
+            through <code>&lt;h6&gt;</code>, lists, and links look however you want.</p>
+    </main>
+
+    <script>
+        window.addEventListener('pageshow', () => {
+            document.body.classList.remove('page-exit', 'page-exit-back');
+        });
+
+        document.querySelectorAll('a[href]').forEach(link => {
+            const href = link.getAttribute('href');
+            if (!href || href.startsWith('#') || link.target === '_blank' || href.startsWith('http')) return;
+
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const isBack = link.classList.contains('back-btn');
+                document.body.classList.add(isBack ? 'page-exit-back' : 'page-exit');
+
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 330);
+            });
+        });
+    </script>
+</body>
+
+</html>

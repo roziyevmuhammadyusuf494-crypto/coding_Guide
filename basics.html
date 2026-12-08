@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basics - CodingGuide</title>
+    <link rel="stylesheet" href="transition.css">
+    <link rel="stylesheet" href="basics.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="icon" type="image/x-icon" href="/images/Logo.png">
+</head>
+
+<body>
+    <header>
+        <div class="container_header">
+            <div>
+                <p class="logo"><a href="index.html">Coding Guide</a></p>
+            </div>
+            <nav>
+                <ul class="pages">
+                    <li><a href="codinglang.html">Coding languages</a></li>
+                    <li><a href="guide.html">Guide</a></li>
+                    <li><a href="about.html">About languages</a></li>
+                    <li><a href="basics.html">Basics</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="guide-container">
+        <h1>Basics for VS Code Interface</h1>
+        <p>There are a lot of features available in VS Code, and some of them need to be downloaded or installed.</p>
+        <p>Here is a basic and simple guide to get you started:</p>
+
+        <div class="feature-card">
+            <img src="/Images/VS_code_file .png" alt="VS Code Explorer file icon" class="guide-image">
+            <p><strong>Explorer (Files &amp; Folders):</strong> This icon helps you create new files and folders. You can add, rename, or organize all your project items here.</p>
+        </div>
+
+        <div class="feature-card">
+            <img src="/Images/VS_code_search.png" alt="VS Code Search icon" class="guide-image">
+            <p><strong>Search:</strong> This icon helps you search for files, folders, and specific words or code across your entire project.</p>
+        </div>
+
+        <div class="feature-card">
+            <img src="/Images/VS_code_connect_AI.png" alt="VS Code AI icon" class="guide-image">
+            <p><strong>AI Assistant:</strong> This icon helps you connect with AI so you can generate code, ask questions, and get helpful suggestions.</p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container_footer">
+            <p class="author">©PITER_777</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('pageshow', () => {
+            document.body.classList.remove('page-exit', 'page-exit-back');
+        });
+
+        document.querySelectorAll('a[href]').forEach(link => {
+            const href = link.getAttribute('href');
+            if (!href || href.startsWith('#') || link.target === '_blank' || href.startsWith('http')) return;
+
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                document.body.classList.add('page-exit');
+
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 330);
+            });
+        });
+    </script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

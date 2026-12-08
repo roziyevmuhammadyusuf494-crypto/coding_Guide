@@ -1,0 +1,442 @@
+@import url('https://fonts.googleapis.com/css2?family=Cascadia+Code:ital,wght@0,200..700;1,200..700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+  color: inherit;
+  box-sizing: border-box;
+  list-style: none;
+  font-family: "Cascadia Code", monospace, sans-serif;
+}
+
+body {
+  background: #0077FF;
+  background: radial-gradient(circle, rgba(0, 119, 255, 1) 0%, rgba(0, 0, 0, 1) 80%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #ffffff;
+  padding-bottom: 90px; /* Extra breathing room so Guide AI never covers footer/text */
+}
+
+/* Sticky Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  justify-content: space-between;
+  color: #ffffff;
+}
+
+.container_header {
+  width: 96%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 31px 0;
+}
+
+.logo {
+  font-size: 25px;
+  cursor: pointer;
+  transition: transform 0.35s ease;
+}
+
+.logo:hover {
+  background: linear-gradient(135deg, #ffffff 0%, #0077FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transform: scale(1.03);
+}
+
+.pages {
+  display: flex;
+  gap: 31px;
+  font-size: 15px;
+}
+
+.pages li a {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
+  transition: all 0.35s ease;
+}
+
+.pages li a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(135deg, #ffffff 15%, #0077FF 100%);
+  transition: width 0.35s ease;
+}
+
+.pages li a:hover {
+  background: linear-gradient(135deg, #ffffff 15%, #0077FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transform: translateY(-2px);
+}
+
+.pages li a:hover::after {
+  width: 100%;
+}
+
+/* Main Reading Container */
+.guide-container {
+  width: 96%;
+  max-width: 1050px;
+  margin: 50px auto;
+  flex: 1;
+  background-color: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  padding: 48px 54px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+}
+
+.guide-container h1 {
+  font-size: 36px;
+  color: #4da3ff;
+  letter-spacing: 0.5px;
+}
+
+.guide-container h2 {
+  font-size: 26px;
+  color: #4da3ff;
+  margin-top: 10px;
+}
+
+.guide-container p {
+  font-size: 18px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.explanation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: 24px;
+}
+
+.explanation-list li {
+  list-style-type: disc;
+  font-size: 18px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.guide-container code {
+  background-color: rgba(0, 119, 255, 0.25);
+  border: 1px solid rgba(0, 119, 255, 0.5);
+  color: #99caff;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+/* ================================
+   GUIDE AI MASCOT & SPEECH BUBBLE
+   ================================ */
+.guide-bot-wrapper {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.bot-sprite {
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.7));
+  transition: transform 0.25s ease;
+  animation: botFloat 3s ease-in-out infinite;
+}
+
+.bot-sprite:hover {
+  transform: scale(1.08);
+}
+
+.bot-badge {
+  margin-top: -6px;
+  background-color: #1877F2;
+  border: 1.5px solid #000000;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes botFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.bot-sprite.talking #botMouth {
+  transform-origin: 60px 82px;
+  animation: mouthTalk 0.25s infinite alternate;
+}
+
+@keyframes mouthTalk {
+  from { transform: scaleY(0.75); }
+  to { transform: scaleY(1.18); }
+}
+
+.bot-bubble {
+  position: absolute;
+  right: 112px;
+  bottom: 10px;
+  width: 430px;
+  max-width: calc(100vw - 155px);
+  background-color: rgba(6, 22, 52, 0.96);
+  border: 1px solid rgba(0, 119, 255, 0.45);
+  border-radius: 24px;
+  padding: 18px 22px;
+  color: #ffffff;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.bot-bubble.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px) scale(0.96);
+}
+
+.bot-bubble-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #7ab8ff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 8px;
+}
+
+.bot-close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 15px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.bot-close:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.bot-messages {
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.bot-messages .user-msg {
+  align-self: flex-end;
+  background-color: rgba(0, 119, 255, 0.32);
+  border: 1px solid rgba(0, 119, 255, 0.55);
+  padding: 8px 13px;
+  border-radius: 14px;
+  color: #cfe6ff;
+}
+
+.bot-messages .ai-msg {
+  align-self: flex-start;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Quick One-Click Question Buttons */
+.bot-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bot-quick-chips button {
+  background-color: rgba(24, 119, 242, 0.2);
+  border: 1px solid rgba(24, 119, 242, 0.45);
+  color: #9ecaff;
+  font-size: 11.5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.bot-quick-chips button:hover {
+  background-color: rgba(24, 119, 242, 0.4);
+  transform: translateY(-1px);
+}
+
+.bot-input-row {
+  display: flex;
+  gap: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 10px;
+}
+
+.bot-input-row input {
+  flex: 1;
+  background-color: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #ffffff;
+  font-size: 13px;
+  outline: none;
+}
+
+.bot-input-row input:focus {
+  border-color: #1877F2;
+}
+
+.bot-input-row button {
+  background-color: #1877F2;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 15px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.bot-input-row button:hover {
+  background-color: #005ce6;
+}
+
+/* Footer */
+footer {
+  background-color: rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+  width: 100%;
+  margin-top: 40px;
+}
+
+.container_footer {
+  width: 96%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.author {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  transition: all 0.35s ease;
+}
+
+.author:hover {
+  background: linear-gradient(135deg, #ffffff 15%, #0077FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Tablet & Laptop (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .guide-container {
+    max-width: 92%;
+    padding: 36px 32px;
+    margin: 35px auto;
+  }
+
+  .guide-container h1 {
+    font-size: 32px;
+  }
+}
+
+/* Phone (max-width: 768px) */
+@media (max-width: 768px) {
+  .container_header {
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 0;
+  }
+
+  .pages {
+    gap: 16px;
+    font-size: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .guide-container {
+    padding: 24px 18px;
+    margin: 24px auto;
+    gap: 18px;
+    border-radius: 16px;
+  }
+
+  .guide-container h1 {
+    font-size: 24px;
+  }
+
+  .guide-container h2 {
+    font-size: 20px;
+  }
+
+  .guide-container p,
+  .explanation-list li {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .guide-bot-wrapper {
+    right: 14px;
+    bottom: 14px;
+    gap: 8px;
+  }
+
+  .bot-sprite svg {
+    width: 68px;
+    height: 68px;
+  }
+
+  .bot-bubble {
+    right: 0;
+    bottom: 92px;
+    width: min(330px, calc(100vw - 28px));
+    max-width: none;
+    padding: 14px;
+    border-radius: 18px;
+  }
+}

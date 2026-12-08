@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodingGuide</title>
+    <link rel="stylesheet" href="transition.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="icon" type="image/x-icon" href="Images/Logo.png">
+</head>
+
+<body>
+    <header>
+        <div class="container_header">
+            <div>
+                <p class="logo"><a href="index.html">Coding Guide</a></p>
+            </div>
+            <nav>
+                <ul class="pages">
+                    <li><a href="codinglang.html">Coding languages</a></li>
+                    <li><a href="guide.html">Guide</a></li>
+                    <li><a href="about.html">About languages</a></li>
+                    <li><a href="basics.html">Basics</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="guide-container">
+        <h1>Welcome to Coding Guide</h1>
+        <p>In this place you can find coding languages guide to how to use them.</p>
+
+        <a href="https://code.visualstudio.com/download" target="_blank" rel="noopener noreferrer" class="feature-card">
+            <img src="Images/Visual Studio Code.png" alt="Visual Studio Code" class="guide-image">
+            <p><strong>Download Visual Studio Code:</strong> Get the free code editor to start building projects with HTML, CSS, and JavaScript.</p>
+        </a>
+    </main>
+
+    <footer>
+        <div class="container_footer">
+            <p class="author">©PITER_777</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('pageshow', () => {
+            document.body.classList.remove('page-exit', 'page-exit-back');
+        });
+
+        document.querySelectorAll('a[href]').forEach(link => {
+            const href = link.getAttribute('href');
+            if (!href || href.startsWith('#') || link.target === '_blank' || href.startsWith('http')) return;
+
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                document.body.classList.add('page-exit');
+
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 330);
+            });
+        });
+    </script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - CodingGuide</title>
+    <link rel="stylesheet" href="transition.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="icon" type="image/x-icon" href="Images/Logo.png">
+</head>
+
+<body class="auth-page">
+    <header>
+        <div class="container_header">
+            <div>
+                <p class="logo"><a href="index.html">Coding Guide</a></p>
+            </div>
+            <nav>
+                <ul class="pages">
+                    <li><a href="codinglang.html">Coding languages</a></li>
+                    <li><a href="guide.html">Guide</a></li>
+                    <li><a href="about.html">About languages</a></li>
+                    <li><a href="basics.html">Basics</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-main">
+        <section class="auth-card" aria-labelledby="signupHeading">
+            <div class="auth-tabs" role="tablist">
+                <a href="login.html" class="auth-tab">Log In</a>
+                <a href="signup.html" class="auth-tab active" aria-current="page">Sign Up</a>
+            </div>
+
+            <div class="auth-header">
+                <h1 id="signupHeading">Create an account</h1>
+                <p>Join Coding Guide to track your coding journey.</p>
+            </div>
+
+            <div class="auth-alert" id="authAlert" role="alert" aria-live="polite"></div>
+
+            <div class="auth-session-box" id="authSessionBox">
+                <p id="authSessionText"></p>
+                <div class="auth-session-actions">
+                    <a href="index.html" class="auth-nav-link primary">Go to Home</a>
+                    <button type="button" class="auth-secondary-btn" id="sessionLogoutBtn">Log out</button>
+                </div>
+            </div>
+
+            <form class="auth-form" id="signupForm" novalidate>
+                <div class="auth-field">
+                    <label for="signupUsername">Username</label>
+                    <input type="text" id="signupUsername" name="username" placeholder="e.g. code_learner" autocomplete="username" required>
+                    <span class="field-hint">At least 3 characters (letters, numbers, _, ., -)</span>
+                </div>
+
+                <div class="auth-field">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
+                </div>
+
+                <div class="auth-field">
+                    <label for="signupPassword">Password</label>
+                    <div class="auth-input-wrap">
+                        <input type="password" id="signupPassword" name="password" placeholder="At least 6 characters" autocomplete="new-password" required>
+                        <button type="button" class="toggle-password" data-target="signupPassword" aria-label="Show password">Show</button>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-bar-track">
+                            <div class="strength-bar-fill" id="strengthFill"></div>
+                        </div>
+                        <span class="strength-text" id="strengthText">Password strength: enter at least 6 characters</span>
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <label for="signupConfirmPassword">Confirm Password</label>
+                    <div class="auth-input-wrap">
+                        <input type="password" id="signupConfirmPassword" name="confirmPassword" placeholder="Re-enter your password" autocomplete="new-password" required>
+                        <button type="button" class="toggle-password" data-target="signupConfirmPassword" aria-label="Show password">Show</button>
+                    </div>
+                </div>
+
+                <div class="auth-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="signupRemember" checked>
+                        <span>Keep me signed in</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="auth-submit">Create Account</button>
+            </form>
+
+            <p class="auth-switch">
+                Already have an account? <a href="login.html">Log in</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container_footer">
+            <p class="author">©PITER_777</p>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>

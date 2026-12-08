@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In - CodingGuide</title>
+    <link rel="stylesheet" href="transition.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="icon" type="image/x-icon" href="Images/Logo.png">
+</head>
+
+<body class="auth-page">
+    <header>
+        <div class="container_header">
+            <div>
+                <p class="logo"><a href="index.html">Coding Guide</a></p>
+            </div>
+            <nav>
+                <ul class="pages">
+                    <li><a href="codinglang.html">Coding languages</a></li>
+                    <li><a href="guide.html">Guide</a></li>
+                    <li><a href="about.html">About languages</a></li>
+                    <li><a href="basics.html">Basics</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-main">
+        <section class="auth-card" aria-labelledby="loginHeading">
+            <div class="auth-tabs" role="tablist">
+                <a href="login.html" class="auth-tab active" aria-current="page">Log In</a>
+                <a href="signup.html" class="auth-tab">Sign Up</a>
+            </div>
+
+            <div class="auth-header">
+                <h1 id="loginHeading">Welcome back</h1>
+                <p>Log in to your Coding Guide account to keep learning.</p>
+            </div>
+
+            <div class="auth-alert" id="authAlert" role="alert" aria-live="polite"></div>
+
+            <div class="auth-session-box" id="authSessionBox">
+                <p id="authSessionText"></p>
+                <div class="auth-session-actions">
+                    <a href="index.html" class="auth-nav-link primary">Go to Home</a>
+                    <button type="button" class="auth-secondary-btn" id="sessionLogoutBtn">Log out</button>
+                </div>
+            </div>
+
+            <form class="auth-form" id="loginForm" novalidate>
+                <div class="auth-field">
+                    <label for="loginIdentifier">Username or Email</label>
+                    <input type="text" id="loginIdentifier" name="identifier" placeholder="e.g. piter_777 or you@example.com" autocomplete="username" required>
+                </div>
+
+                <div class="auth-field">
+                    <label for="loginPassword">Password</label>
+                    <div class="auth-input-wrap">
+                        <input type="password" id="loginPassword" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                        <button type="button" class="toggle-password" data-target="loginPassword" aria-label="Show password">Show</button>
+                    </div>
+                </div>
+
+                <div class="auth-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="loginRemember" checked>
+                        <span>Remember me</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="auth-submit">Log In</button>
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account? <a href="signup.html">Create one</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container_footer">
+            <p class="author">©PITER_777</p>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>

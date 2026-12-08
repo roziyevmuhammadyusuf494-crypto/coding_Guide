@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Languages</title>
+    <link rel="stylesheet" href="transition.css">
+    <link rel="stylesheet" href="codinglang.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="icon" type="image/x-icon" href="/images/Logo.png">
+</head>
+
+<body>
+    <header>
+        <div class="container_header">
+            <div>
+                <p class="logo"><a href="index.html">Coding Guide</a></p>
+            </div>
+            <nav>
+                <ul class="pages">
+                    <li><a href="codinglang.html">Coding languages</a></li>
+                    <li><a href="guide.html">Guide</a></li>
+                    <li><a href="about.html">About languages</a></li>
+                    <li><a href="basics.html">Basics</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="div_Main_Info">
+            <h1 class="typing-title">Choose language to learn</h1>
+        </section>
+        <section>
+            <div class="languages">
+                <div>
+                    <a href="html.html" class="language html" data-bg="bg-html">
+                        <img src="/images/HTML.png" alt="HTML" class="img">
+                        <p>HTML</p>
+                    </a>
+                </div>
+                <div>
+                    <a href="javascript.html" class="language js" data-bg="bg-js">
+                        <img src="/images/JavaScript.png" alt="JavaScript" class="img">
+                        <p>JavaScript</p>
+                    </a>
+                </div>
+                <div>
+                    <a href="css.html" class="language css" data-bg="bg-css">
+                        <img src="/images/CSS.png" alt="CSS" class="img">
+                        <p>CSS</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container_footer">
+            <p class="author">©PITER_777</p>
+        </div>
+    </footer>
+
+    <script>
+        const cards = document.querySelectorAll('.language');
+        cards.forEach(card => {
+            const bgClass = card.getAttribute('data-bg');
+            card.addEventListener('mouseenter', () => {
+                document.body.classList.remove('bg-html', 'bg-js', 'bg-css');
+                document.body.classList.add(bgClass);
+            });
+            card.addEventListener('mouseleave', () => {
+                document.body.classList.remove(bgClass);
+            });
+        });
+
+        window.addEventListener('pageshow', () => {
+            document.body.classList.remove('page-exit', 'page-exit-back');
+        });
+
+        document.querySelectorAll('a[href]').forEach(link => {
+            const href = link.getAttribute('href');
+            if (!href || href.startsWith('#') || link.target === '_blank' || href.startsWith('http')) return;
+
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                document.body.classList.add('page-exit');
+
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 330);
+            });
+        });
+    </script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

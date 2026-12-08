@@ -1,0 +1,56 @@
+html {
+  background-color: #000000; /* Prevents white flash between pages */
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  animation: slideInRight 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.page-exit {
+  animation: slideOutLeft 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  pointer-events: none;
+}
+
+body.page-exit-back {
+  animation: slideOutRight 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  pointer-events: none;
+}
+
+@keyframes slideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(45px);
+  }
+  99% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slideOutLeft {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-45px);
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(45px);
+  }
+}

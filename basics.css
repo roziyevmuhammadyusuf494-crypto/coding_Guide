@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Cascadia+Code:ital,wght@0,200..700;1,200..700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+  color: inherit;
+  box-sizing: border-box;
+  list-style: none;
+  font-family: "Cascadia Code", monospace, sans-serif;
+}
+
+body {
+  background: #0077FF;
+  background: radial-gradient(circle, rgba(0, 119, 255, 1) 0%, rgba(0, 0, 0, 1) 80%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #ffffff;
+}
+
+/* Header */
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  justify-content: space-between;
+  color: #ffffff;
+}
+.container_header {
+  width: 96%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 31px 0;
+}
+
+.logo {
+  font-size: 25px;
+  cursor: pointer;
+  transition: transform 0.35s ease;
+}
+
+.logo:hover {
+  background: linear-gradient(135deg, #ffffff 0%, #0077FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transform: scale(1.03);
+}
+
+.pages {
+  display: flex;
+  gap: 31px;
+  font-size: 15px;
+}
+
+.pages li a {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
+  transition: all 0.35s ease;
+}
+
+.pages li a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(135deg, #ffffff 15%, #0077FF 100%);
+  transition: width 0.35s ease;
+}
+
+.pages li a:hover {
+  background: linear-gradient(135deg, #ffffff 15%, #0077FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transform: translateY(-2px);
+}
+
+.pages li a:hover::after {
+  width: 100%;
+}
+
+/* Main Reading Container */
+.guide-container {
+  width: 96%;
+  max-width: 1050px;
+  margin: 50px auto;
+  flex: 1;
+  background-color: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  padding: 48px 54px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+}
+
+.guide-container h1 {
+  font-size: 36px;
+  color: #4da3ff;
+  letter-spacing: 0.5px;
+}
+
+.guide-container > p {
+  font-size: 18px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+/* Feature Cards — Large Image on Top of Text */
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 32px;
+  margin-top: 8px;
+  transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: #0077FF;
+  background-color: rgba(0, 119, 255, 0.08);
+}
+
+.guide-image {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  display: block;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(0, 0, 0, 0.65);
+  padding: 14px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+
+.feature-card p {
+  font-size: 18px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+/* Footer */
+footer {
+  background-color: rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+  width: 100%;
+  margin-top: 40px;
+}
+
+.container_footer {
+  width: 96%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.author {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  transition: all 0.35s ease;
+}
+
+.author:hover {
+  background: linear-gradient(135deg, #ffffff 15%, #0077FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ================================
+   TABLET & LAPTOP (max-width: 1024px)
+   ================================ */
+@media (max-width: 1024px) {
+  .guide-container {
+    max-width: 92%;
+    padding: 36px 32px;
+    margin: 35px auto;
+  }
+
+  .guide-container h1 {
+    font-size: 32px;
+  }
+}
+
+/* ================================
+   PHONE (max-width: 768px)
+   ================================ */
+@media (max-width: 768px) {
+  .container_header {
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 0;
+  }
+
+  .pages {
+    gap: 16px;
+    font-size: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .guide-container {
+    padding: 24px 18px;
+    margin: 24px auto;
+    gap: 18px;
+    border-radius: 16px;
+  }
+
+  .guide-container h1 {
+    font-size: 24px;
+  }
+
+  .guide-container > p,
+  .feature-card p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .feature-card {
+    padding: 20px 16px;
+    gap: 14px;
+  }
+
+  .guide-image {
+    max-height: 260px;
+    padding: 8px;
+  }
+}

@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  font-family: "Cascadia Code", monospace, sans-serif;
+}
+
+body {
+  background: radial-gradient(circle, rgba(247, 223, 30, 0.72) 0%, #000000 80%);
+  min-height: 100vh;
+  padding: 36px;
+  color: #ffffff;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.back-btn:hover {
+  transform: translateX(-5px);
+  background-color: rgba(0, 0, 0, 0.75);
+  border-color: #F7DF1E;
+}
+
+.guide-container {
+  max-width: 1050px;
+  margin: 45px auto;
+  background-color: rgba(0, 0, 0, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  padding: 48px 54px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+}
+
+.guide-container h1 {
+  font-size: 36px;
+  color: #F7DF1E;
+  letter-spacing: 0.5px;
+}
+
+.guide-container p {
+  font-size: 18px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.guide-container code {
+  background-color: rgba(247, 223, 30, 0.18);
+  border: 1px solid rgba(247, 223, 30, 0.45);
+  color: #fff380;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.preview-img {
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+  margin: 6px 0;
+  display: block;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 20px;
+  }
+  .guide-container {
+    padding: 28px 22px;
+  }
+  .guide-container h1 {
+    font-size: 26px;
+  }
+  .guide-container p {
+    font-size: 16px;
+  }
+}
+/* ================================
+   TABLET & SMALL LAPTOP (max-width: 1024px)
+   ================================ */
+@media (max-width: 1024px) {
+  .guide-container {
+    max-width: 92%;
+    padding: 36px 32px;
+    margin: 35px auto;
+  }
+
+  .guide-container h1 {
+    font-size: 32px;
+  }
+
+  .guide-container h2 {
+    font-size: 25px;
+  }
+}
+
+/* ================================
+   PHONE (max-width: 768px)
+   ================================ */
+@media (max-width: 768px) {
+  body {
+    padding: 16px;
+  }
+
+  .back-btn {
+    top: 14px;
+    padding: 10px 16px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+
+  .guide-container {
+    max-width: 100%;
+    padding: 24px 18px;
+    margin: 24px auto;
+    gap: 20px;
+    border-radius: 16px;
+  }
+
+  .guide-container h1 {
+    font-size: 24px;
+  }
+
+  .guide-container h2 {
+    font-size: 20px;
+  }
+
+  .guide-container p,
+  .explanation-list li {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .guide-container code {
+    font-size: 14px;
+    padding: 2px 6px;
+  }
+
+  pre {
+    padding: 14px 16px;
+    font-size: 13px;
+  }
+}

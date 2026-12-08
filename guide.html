@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VS Code Guide - CodingGuide</title>
+    <link rel="stylesheet" href="transition.css">
+    <link rel="stylesheet" href="guide.css">
+    <link rel="stylesheet" href="auth.css">
+    <link rel="icon" type="image/x-icon" href="Images/Logo.png">
+</head>
+
+<body>
+    <header>
+        <div class="container_header">
+            <div>
+                <p class="logo"><a href="index.html">Coding Guide</a></p>
+            </div>
+            <nav>
+                <ul class="pages">
+                    <li><a href="codinglang.html">Coding languages</a></li>
+                    <li><a href="guide.html">Guide</a></li>
+                    <li><a href="about.html">About languages</a></li>
+                    <li><a href="basics.html">Basics</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="guide-container">
+        <h1>Beginner's Guide to Visual Studio Code</h1>
+        <p>When you first open Visual Studio Code, it looks like a blank dark window. Before writing code, it helps to know where the main buttons are, what tools to download, and a few settings to turn on right away.</p>
+
+        <h2>1. Understanding the VS Code Interface</h2>
+        <ul class="explanation-list">
+            <li><strong>Activity Bar (Far Left Icons):</strong> Your main toolbar for switching between your project files, search, and extensions.</li>
+            <li><strong>Explorer (<code>Ctrl + Shift + E</code>):</strong> Shows your project folder and files (like <code>index.html</code> and <code>style.css</code>). Always use <strong>File → Open Folder</strong> so all your project files stay together.</li>
+            <li><strong>Editor Area (Center):</strong> The main space where you write code. You can open multiple files in tabs at the top.</li>
+            <li><strong>Extensions (<code>Ctrl + Shift + X</code>):</strong> The built-in app store where you download extra features for VS Code.</li>
+            <li><strong>Status Bar (Bottom Strip):</strong> Shows helpful info like your file language (HTML/CSS/JS), line number, and the <strong>Go Live</strong> button once installed.</li>
+        </ul>
+
+        <h2>2. Must-Have Extensions to Download First</h2>
+        <p>Click the <strong>Extensions</strong> icon on the left bar (<code>Ctrl + Shift + X</code>), search for these two free tools, and click <strong>Install</strong>:</p>
+        <ul class="explanation-list">
+            <li><strong>Live Server (by Ritwick Dey):</strong> Adds a <strong>Go Live</strong> button at the bottom right. Clicking it opens your webpage in Chrome/Edge and refreshes it automatically every time you save—no more manually hitting F5!</li>
+            <li><strong>Prettier - Code Formatter:</strong> Automatically cleans up messy indentation and spacing whenever you save your code so it stays easy to read.</li>
+        </ul>
+
+        <h2>3. First-Time Settings to Fix</h2>
+        <p>Open Settings by pressing <code>Ctrl + ,</code> (or clicking the gear icon at the bottom left → <strong>Settings</strong>) and adjust these three things:</p>
+        <ul class="explanation-list">
+            <li><strong>Turn On Auto Save:</strong> Click <strong>File → Auto Save</strong> in the top menu bar so you never lose progress or wonder why your webpage didn't update.</li>
+            <li><strong>Enable Word Wrap:</strong> Search <code>Word Wrap</code> in Settings and switch it to <strong>on</strong>. This stops long lines of text from scrolling off the right side of the screen.</li>
+            <li><strong>Format On Save:</strong> Search <code>Format On Save</code> in Settings and check the box (then set <strong>Default Formatter</strong> to <code>Prettier</code>) so your HTML and CSS stay neat automatically.</li>
+        </ul>
+    </main>
+
+    <!-- Guide AI Assistant -->
+    <div class="guide-bot-wrapper" id="guideBot">
+        <div class="bot-sprite" id="botSprite" title="Click to ask Guide AI">
+            <svg viewBox="0 0 120 120" width="96" height="96" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="60" cy="60" r="54" fill="#1877F2" stroke="#000000" stroke-width="4.5" />
+                <g class="eye">
+                    <ellipse cx="43" cy="48" rx="6.5" ry="12" fill="#FFFFFF" stroke="#000000" stroke-width="2.5" />
+                    <circle class="pupil" cx="43" cy="48" r="3" fill="#000000" />
+                </g>
+                <g class="eye">
+                    <ellipse cx="77" cy="48" rx="6.5" ry="12" fill="#FFFFFF" stroke="#000000" stroke-width="2.5" />
+                    <circle class="pupil" cx="77" cy="48" r="3" fill="#000000" />
+                </g>
+                <g class="mouth" id="botMouth">
+                    <path d="M 38 75 Q 60 83 82 75 Q 78 93 60 93 Q 42 93 38 75 Z" fill="#000000" />
+                    <path d="M 48 86 Q 60 80 72 86 Q 68 92 60 92 Q 52 92 48 86 Z" fill="#FF1E1E" />
+                </g>
+            </svg>
+            <span class="bot-badge" id="botBadge">Ask AI</span>
+        </div>
+
+        <div class="bot-bubble hidden" id="botBubble">
+            <div class="bot-bubble-header">
+                <span>Guide AI</span>
+                <button type="button" class="bot-close" id="botClose" title="Minimize">✕</button>
+            </div>
+
+            <div class="bot-messages" id="botMessages">
+                <p class="ai-msg">Hello! I am Guide!<br>
+                Ask me any coding or VS Code question and I will help you.<br>
+                Because of my creator's restrictions, I only answer coding topics :)</p>
+            </div>
+
+            <div class="bot-quick-chips" id="botChips">
+                <button type="button" data-q="How do I install Live Server?">Live Server?</button>
+                <button type="button" data-q="How do I turn on Auto Save?">Auto Save?</button>
+                <button type="button" data-q="Who created this website?">Creator?</button>
+            </div>
+
+            <form class="bot-input-row" id="botForm">
+                <input type="text" id="botInput" placeholder="Ask about VS Code or coding..." autocomplete="off" />
+                <button type="submit">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container_footer">
+            <p class="author">©PITER_777</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Page Transition Logic
+        window.addEventListener('pageshow', () => {
+            document.body.classList.remove('page-exit', 'page-exit-back');
+        });
+
+        document.querySelectorAll('a[href]').forEach(link => {
+            const href = link.getAttribute('href');
+            if (!href || href.startsWith('#') || link.target === '_blank' || href.startsWith('http')) return;
+
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                document.body.classList.add('page-exit');
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 330);
+            });
+        });
+
+        // 2. Guide AI Mascot & Chat Logic
+        const botSprite = document.getElementById('botSprite');
+        const botBubble = document.getElementById('botBubble');
+        const botClose = document.getElementById('botClose');
+        const botForm = document.getElementById('botForm');
+        const botInput = document.getElementById('botInput');
+        const botMessages = document.getElementById('botMessages');
+        const botChips = document.getElementById('botChips');
+        const pupils = document.querySelectorAll('.pupil');
+
+        // Eyes track mouse cursor smoothly
+        document.addEventListener('mousemove', (e) => {
+            const rect = botSprite.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            const angle = Math.atan2(e.clientY - centerY, e.clientX - centerX);
+            const maxMove = 3.2;
+
+            pupils.forEach((pupil) => {
+                pupil.style.transform = `translate(${Math.cos(angle) * maxMove}px, ${Math.sin(angle) * maxMove}px)`;
+            });
+        });
+
+        // Open/close speech bubble
+        botSprite.addEventListener('click', () => {
+            botBubble.classList.toggle('hidden');
+            if (!botBubble.classList.contains('hidden')) {
+                botInput.focus();
+            }
+        });
+
+        botClose.addEventListener('click', () => {
+            botBubble.classList.add('hidden');
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !botBubble.classList.contains('hidden')) {
+                botBubble.classList.add('hidden');
+            }
+        });
+
+        let activeTypingTimer = null;
+        let activeReplyTimeout = null;
+
+        function replyAsGuide(text) {
+            if (activeTypingTimer) {
+                clearInterval(activeTypingTimer);
+                activeTypingTimer = null;
+            }
+            const msg = document.createElement('p');
+            msg.className = 'ai-msg';
+            botMessages.appendChild(msg);
+
+            botSprite.classList.add('talking');
+            let i = 0;
+            activeTypingTimer = setInterval(() => {
+                msg.textContent += text.charAt(i);
+                botMessages.scrollTop = botMessages.scrollHeight;
+                i++;
+                if (i >= text.length) {
+                    clearInterval(activeTypingTimer);
+                    activeTypingTimer = null;
+                    botSprite.classList.remove('talking');
+                }
+            }, 20);
+        }
+
+        function getGuideReply(question) {
+            const q = question.toLowerCase();
+
+            // Identity & Creator checks (fixed clean conditions)
+            if (q.includes('who are you') || q.includes('your name')) {
+                return "I am Guide, the AI coding assistant built by PITER_777 for this website!";
+            }
+            if (q.includes('creator') || q.includes('who made') || q.includes('piter') || q.includes('owner')) {
+                return "Coding Guide was created by PITER_777 to help beginners learn HTML, CSS, JavaScript, and VS Code!";
+            }
+
+            // VS Code & Coding answers
+            if (q.includes('live server')) {
+                return "Click the Extensions icon (Ctrl + Shift + X), search 'Live Server' by Ritwick Dey, click Install, and then click 'Go Live' at the bottom right of VS Code!";
+            }
+            if (q.includes('auto save') || q.includes('autosave') || q.includes('save')) {
+                return "Click 'File' in the top-left menu bar of VS Code and click 'Auto Save' so a checkmark appears next to it.";
+            }
+            if (q.includes('prettier') || q.includes('format')) {
+                return "Install 'Prettier - Code Formatter' in Extensions, then open Settings (Ctrl + ,) and turn on 'Format On Save'.";
+            }
+            if (q.includes('word wrap') || q.includes('wrap')) {
+                return "Press Ctrl + , to open Settings, search 'Word Wrap', and change it from 'off' to 'on'.";
+            }
+            if (q.includes('html')) {
+                return "HTML gives your webpage structure using tags like <h1>, <p>, <img>, and <a>. Always name your main file index.html!";
+            }
+            if (q.includes('css')) {
+                return "CSS styles your webpage with colors, fonts, and layouts. Link it inside <head> with <link rel='stylesheet' href='style.css'>.";
+            }
+            if (q.includes('javascript') || q.includes('js')) {
+                return "JavaScript adds interactivity to your site! Connect it using <script src='script.js'><\/script> before </body>.";
+            }
+            if (q.includes('vs code') || q.includes('vscode')) {
+                return "VS Code is the editor where you write HTML, CSS, and JS. Use Explorer (Ctrl + Shift + E) for files and Extensions (Ctrl + Shift + X) for tools!";
+            }
+
+            return "I am Guide! Because of my creator's restrictions, I can only answer questions about coding, HTML, CSS, JavaScript, and VS Code :)";
+        }
+
+        function handleQuestion(text) {
+            if (!text) return;
+            const userEl = document.createElement('p');
+            userEl.className = 'user-msg';
+            userEl.textContent = text;
+            botMessages.appendChild(userEl);
+            botMessages.scrollTop = botMessages.scrollHeight;
+
+            if (activeReplyTimeout) clearTimeout(activeReplyTimeout);
+            activeReplyTimeout = setTimeout(() => {
+                replyAsGuide(getGuideReply(text));
+            }, 250);
+        }
+
+        botForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = botInput.value.trim();
+            if (!text) return;
+            botInput.value = '';
+            handleQuestion(text);
+        });
+
+        botChips.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                handleQuestion(btn.getAttribute('data-q'));
+            });
+        });
+    </script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

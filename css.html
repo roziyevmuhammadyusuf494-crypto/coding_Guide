@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS</title>
+    <link rel="icon" type="image/x-icon" href="/images/CSS.png">
+    <link rel="stylesheet" href="transition.css">
+    <link rel="stylesheet" href="css.css">
+</head>
+
+<body>
+    <a href="codinglang.html" class="back-btn">← Go back</a>
+
+    <main class="guide-container">
+        <h1>How to create a CSS file</h1>
+        <p>1. Open your text editor and create a new file with a <code>.css</code> extension.</p>
+        <p>2. Link it with your HTML file using the <code>&lt;link&gt;</code> tag.</p>
+        <img src="/Images/example_CSS.png" alt="example of CSS file" class="img">
+        <p><strong>Important:</strong> Always save your CSS file in the same directory as your HTML file or adjust the
+            path accordingly. For each HTML element, you can apply different styles using CSS selectors.</p>
+
+        <h2>How to use CSS in HTML files</h2>
+        <p>There are three ways to use CSS in HTML files:</p>
+        <ul>
+            <li><strong>Inline CSS:</strong> You can apply styles directly to individual HTML elements using the
+                <code>style</code> attribute.
+            </li>
+            <li><strong>Internal CSS:</strong> You can include CSS rules within a <code>&lt;style&gt;</code> tag in
+                the <code>&lt;head&gt;</code> section of your HTML file.</li>
+            <li><strong>External CSS:</strong> You can create a separate CSS file and link it to your HTML file using
+                the <code>&lt;link&gt;</code> tag.</li>
+        </ul>
+
+        <h2>Example of CSS code</h2>
+        <pre><code>/* This is a comment in CSS */
+/* Select the body element and set its background color */
+body {
+    background-color: #f0f0f0;
+}</code></pre>
+    </main>
+
+    <script>
+        window.addEventListener('pageshow', () => {
+            document.body.classList.remove('page-exit', 'page-exit-back');
+        });
+
+        document.querySelectorAll('a[href]').forEach(link => {
+            const href = link.getAttribute('href');
+            if (!href || href.startsWith('#') || link.target === '_blank' || href.startsWith('http')) return;
+
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const isBack = link.classList.contains('back-btn');
+                document.body.classList.add(isBack ? 'page-exit-back' : 'page-exit');
+
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 330);
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript</title>
+    <link rel="icon" type="image/x-icon" href="/images/JavaScript.png">
+    <link rel="stylesheet" href="javascript.css">
+    <link rel="stylesheet" href="transition.css">
+</head>
+
+<body>
+    <a href="codinglang.html" class="back-btn">← Go back</a>
+
+    <main class="guide-container">
+        <h1>How to create a JavaScript file</h1>
+        <p>1. Open a text editor (e.g., Visual Studio Code, Sublime Text, or Notepad).</p>
+        <p>2. Create a new file and save it with a <code>.js</code> extension (e.g., <code>script.js</code>).</p>
+        <p>3. Write your JavaScript code in the file.</p>
+        <p>4. Save the file and link it to your HTML document using the <code>&lt;script&gt;</code> tag.</p>
+        <img src="/images/example.png" alt="JavaScript File Example" class="preview-img">
+        <p>5. Open the HTML file in a web browser to see the JavaScript code in action.</p>
+    </main>
+
+    <script>
+        window.addEventListener('pageshow', () => {
+            document.body.classList.remove('page-exit', 'page-exit-back');
+        });
+
+        document.querySelectorAll('a[href]').forEach(link => {
+            const href = link.getAttribute('href');
+            if (!href || href.startsWith('#') || link.target === '_blank' || href.startsWith('http')) return;
+
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const isBack = link.classList.contains('back-btn');
+                document.body.classList.add(isBack ? 'page-exit-back' : 'page-exit');
+
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 330);
+            });
+        });
+    </script>
+</body>
+
+</html>
